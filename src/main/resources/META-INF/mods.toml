@@ -1,0 +1,47 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+
+[[mods]]
+modId="machineawareness"
+version="0.4.0"
+displayName="Warium: Machine Awareness"
+authors="Machine Awareness Project"
+description='''
+A Ground Zero-aware patrol and signal investigation prototype for Warium machines.
+'''
+
+[[dependencies.machineawareness]]
+modId="forge"
+mandatory=true
+versionRange="[47.1,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.machineawareness]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.20.2)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.machineawareness]]
+modId="crusty_chunks"
+mandatory=false
+versionRange="[1.3.12,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.machineawareness]]
+modId="groundzero"
+mandatory=false
+versionRange="[1.4.0,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.machineawareness]]
+modId="tripode"
+mandatory=false
+versionRange="[0.5.3,)"
+ordering="AFTER"
+side="BOTH"
