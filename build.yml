@@ -1,0 +1,47 @@
+name: Build
+
+on:
+  push:
+    branches: [main, master]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:   # ручной запуск кнопкой Run workflow
+
+permissions:
+  contents: write      # нужно только для публикации релиза по тегу
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      # Логика без Minecraft: быстрая проверка до долгой сборки Forge
+      - name: Self-test
+        run: sh selftest/run.sh
+
+      # ForgeGradle 6.0 стабильнее всего работает с Gradle 8.1.1 (как в официальном MDK)
+      - uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: '8.1.1'
+
+      - name: Build mod
+        run: gradle build --stacktrace
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: machineawareness-jar
+          path: build/libs/*.jar
+          if-no-files-found: error
+
+      # Релиз по тегу: git tag v0.4.0 && git push origin v0.4.0
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: build/libs/*.jar
